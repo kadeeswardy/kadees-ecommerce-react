@@ -1,7 +1,7 @@
 {
-  "name": "OREBI Shopping",
-  "short_name": "OREBI",
-  "description": "Shop the best deals on fashion, electronics, and more at OREBI Shopping.",
+  "name": "Kadees Store",
+  "short_name": "Kadees",
+  "description": "Discover premium furniture and high-quality home decor at Kadees Store.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
