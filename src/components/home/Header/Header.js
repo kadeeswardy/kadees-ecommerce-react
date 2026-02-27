@@ -3,8 +3,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { MdClose } from "react-icons/md";
 import { HiMenuAlt2 } from "react-icons/hi";
 import { motion } from "framer-motion";
-import { logo, logoLight } from "../../../assets/images";
-import Image from "../../designLayouts/Image";
 import { navBarList } from "../../../constants";
 import Flex from "../../designLayouts/Flex";
 
@@ -14,6 +12,7 @@ const Header = () => {
   const [category, setCategory] = useState(false);
   const [brand, setBrand] = useState(false);
   const location = useLocation();
+
   useEffect(() => {
     let ResponsiveMenu = () => {
       if (window.innerWidth < 667) {
@@ -24,6 +23,8 @@ const Header = () => {
     };
     ResponsiveMenu();
     window.addEventListener("resize", ResponsiveMenu);
+    
+    return () => window.removeEventListener("resize", ResponsiveMenu);
   }, []);
 
   return (
@@ -32,9 +33,12 @@ const Header = () => {
         <Flex className="flex items-center justify-between h-full">
           <Link to="/">
             <div>
-              <Image className="w-20 object-cover" imgSrc={logo} />
+              <h2 className="text-2xl font-bold font-titleFont tracking-wider text-black">
+                KADEES<span className="text-blue-600">.</span>
+              </h2>
             </div>
           </Link>
+
           <div>
             {showMenu && (
               <motion.ul
@@ -70,11 +74,12 @@ const Header = () => {
                   className="w-[80%] h-full relative"
                 >
                   <div className="w-full h-full bg-primeColor p-6">
-                    <img
-                      className="w-28 mb-6"
-                      src={logoLight}
-                      alt="logoLight"
-                    />
+                    <div className="mb-6">
+                       <h2 className="text-2xl font-bold font-titleFont tracking-wider text-white">
+                        KADEES<span className="text-blue-400">.</span>
+                      </h2>
+                    </div>
+
                     <ul className="text-gray-200 flex flex-col gap-2">
                       {navBarList.map((item) => (
                         <li
@@ -107,9 +112,9 @@ const Header = () => {
                           className="text-sm flex flex-col gap-1"
                         >
                           <li className="headerSedenavLi">New Arrivals</li>
-                          <li className="headerSedenavLi">Gudgets</li>
-                          <li className="headerSedenavLi">Accessories</li>
-                          <li className="headerSedenavLi">Electronics</li>
+                          <li className="headerSedenavLi">Furniture</li>
+                          <li className="headerSedenavLi">Decor</li>
+                          <li className="headerSedenavLi">Lighting</li>
                           <li className="headerSedenavLi">Others</li>
                         </motion.ul>
                       )}
@@ -129,11 +134,9 @@ const Header = () => {
                           transition={{ duration: 0.4 }}
                           className="text-sm flex flex-col gap-1"
                         >
-                          <li className="headerSedenavLi">New Arrivals</li>
-                          <li className="headerSedenavLi">Gudgets</li>
-                          <li className="headerSedenavLi">Accessories</li>
-                          <li className="headerSedenavLi">Electronics</li>
-                          <li className="headerSedenavLi">Others</li>
+                          <li className="headerSedenavLi">Kadees Luxury</li>
+                          <li className="headerSedenavLi">Modern Home</li>
+                          <li className="headerSedenavLi">Classic Style</li>
                         </motion.ul>
                       )}
                     </div>

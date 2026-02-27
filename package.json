@@ -1,6 +1,8 @@
 {
-  "name": "orebishop",
-  "version": "0.1.0",
+  "name": "kadees-store",
+  "version": "1.0.0",
+  "description": "Kadees - Premium Modern Furniture E-commerce Store",
+  "author": "Your Name",
   "private": true,
   "dependencies": {
     "@reduxjs/toolkit": "^1.9.2",
